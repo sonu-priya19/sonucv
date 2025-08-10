@@ -106,25 +106,41 @@ function initScrollAnimations() {
         observer.observe(el);
     });
     
-    // Add animation classes to elements
+    // Add animation classes to elements but keep them visible
     document.querySelectorAll('.education-card').forEach((card, index) => {
         card.classList.add('fade-in');
         card.style.animationDelay = `${index * 0.1}s`;
+        // Ensure cards are visible immediately
+        card.style.opacity = '1';
+        card.style.visibility = 'visible';
+        card.style.transform = 'none';
     });
     
     document.querySelectorAll('.experience-card').forEach((card, index) => {
         card.classList.add('slide-in-left');
         card.style.animationDelay = `${index * 0.1}s`;
+        // Ensure cards are visible immediately
+        card.style.opacity = '1';
+        card.style.visibility = 'visible';
+        card.style.transform = 'none';
     });
     
     document.querySelectorAll('.project-card').forEach((card, index) => {
         card.classList.add('scale-in');
         card.style.animationDelay = `${index * 0.1}s`;
+        // Ensure cards are visible immediately
+        card.style.opacity = '1';
+        card.style.visibility = 'visible';
+        card.style.transform = 'none';
     });
     
     document.querySelectorAll('.achievement-card').forEach((card, index) => {
         card.classList.add('fade-in');
         card.style.animationDelay = `${index * 0.1}s`;
+        // Ensure cards are visible immediately
+        card.style.opacity = '1';
+        card.style.visibility = 'visible';
+        card.style.transform = 'none';
     });
 }
 
@@ -352,20 +368,25 @@ style.textContent = `
 
 document.head.appendChild(style);
 
-// Add loading screen
-const loadingScreen = document.createElement('div');
-loadingScreen.className = 'loading';
-loadingScreen.innerHTML = '<div class="loading-spinner"></div>';
-document.body.appendChild(loadingScreen);
-
 // Remove loading screen after page loads
 window.addEventListener('load', function() {
-    setTimeout(() => {
-        loadingScreen.style.opacity = '0';
-        setTimeout(() => {
-            loadingScreen.remove();
-        }, 500);
-    }, 1000);
+    // Remove loading screen immediately
+    const loadingScreen = document.querySelector('.loading');
+    if (loadingScreen) {
+        loadingScreen.remove();
+    }
+    
+    // Add loaded class to body
+    document.body.classList.add('loaded');
+});
+
+// Also remove loading screen on DOM content loaded
+document.addEventListener('DOMContentLoaded', function() {
+    // Remove loading screen if it exists
+    const loadingScreen = document.querySelector('.loading');
+    if (loadingScreen) {
+        loadingScreen.remove();
+    }
 });
 
 // Add hover effects for cards

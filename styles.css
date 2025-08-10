@@ -892,6 +892,13 @@ h1, h2, h3, h4, h5, h6 {
     align-items: center;
     justify-content: center;
     z-index: 9999;
+    opacity: 1;
+    transition: opacity 0.5s ease;
+}
+
+.loading.hidden {
+    opacity: 0;
+    pointer-events: none;
 }
 
 .loading-spinner {
@@ -929,4 +936,47 @@ h1, h2, h3, h4, h5, h6 {
 
 ::-webkit-scrollbar-thumb:hover {
     background: linear-gradient(45deg, var(--accent-color), var(--primary-color));
+}
+
+/* Animation Classes - Fix visibility issues */
+.fade-in, .slide-in-left, .slide-in-right, .scale-in {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: all 0.8s ease;
+}
+
+.fade-in.animate {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.slide-in-left.animate {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.slide-in-right.animate {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.scale-in.animate {
+    opacity: 1;
+    transform: scale(1);
+}
+
+/* Ensure all sections are visible */
+section {
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+/* Fix for education and project cards */
+.education-card,
+.experience-card,
+.project-card,
+.achievement-card {
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: none !important;
 }
